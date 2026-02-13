@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notifications – AyurSutra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <div class="brand">
+          <div class="logo"></div>
+          <div>AyurSutra</div>
+        </div>
+        <nav id="nav-links" class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="features.html">Features</a>
+          <a href="patients.html">Patients</a>
+          <a href="practitioners.html">Practitioners</a>
+          <a href="notifications.html">Notifications</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="faq.html">FAQ</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+        <button id="menu-btn" class="btn btn-secondary" aria-label="Menu">Menu</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <h1>Stay on track with compassionate reminders</h1>
+          <p class="lead">In-app, SMS, and Email—timely, friendly, and actionable.</p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0;">
+        <div class="container grid grid-2">
+          <div class="card">
+            <h3 class="m-0">Example Alerts</h3>
+            <ul class="mt-16">
+              <li>“Drink warm water 2 hours before session”</li>
+              <li>“Avoid heavy meals for 3 hours post-procedure”</li>
+              <li>“Today’s focus: gentle stretching and rest”</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="m-0">Channels</h3>
+            <div class="mt-16">
+              <div class="toggle mt-8"><label class="row"><input class="channel-toggle" type="checkbox" data-target="preview-inapp" checked> In-app</label></div>
+              <div id="preview-inapp" class="card mt-8"><strong>In-app</strong><p class="m-0">A notification appears in the bell and activity feed.</p></div>
+              <div class="toggle mt-16"><label class="row"><input class="channel-toggle" type="checkbox" data-target="preview-sms"> SMS</label></div>
+              <div id="preview-sms" class="card mt-8" style="display:none;"><strong>SMS</strong><p class="m-0">“Drink warm water 2 hours before session.”</p></div>
+              <div class="toggle mt-16"><label class="row"><input class="channel-toggle" type="checkbox" data-target="preview-email"> Email</label></div>
+              <div id="preview-email" class="card mt-8" style="display:none;"><strong>Email</strong><p class="m-0">Subject: Session Guidance • Body: Avoid heavy meals for 3 hours post.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="fab-book">
+        <button id="quick-book" class="btn btn-primary">Quick Book</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="cols">
+          <div>
+            <div class="brand"><div class="logo"></div><div>AyurSutra</div></div>
+            <p class="lead mt-8">Ayurveda heritage meets modern digital healthcare. Panchakarma—made seamless.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <div class="mt-8"><a href="features.html">Features</a></div>
+            <div class="mt-8"><a href="patients.html">For Patients</a></div>
+            <div class="mt-8"><a href="practitioners.html">For Practitioners</a></div>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <div class="mt-8"><a href="about.html">About</a></div>
+            <div class="mt-8"><a href="blog.html">Blog</a></div>
+            <div class="mt-8"><a href="contact.html">Contact</a></div>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <div class="mt-8"><a href="faq.html">FAQ</a></div>
+            <div class="mt-8"><a href="testimonials.html">Testimonials</a></div>
+            <div class="mt-8"><a href="notifications.html">Notifications</a></div>
+          </div>
+        </div>
+        <div class="mt-24">© <span id="year"></span> AyurSutra. All rights reserved.</div>
+      </div>
+      <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    </footer>
+  </body>
+</html> 

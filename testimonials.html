@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Testimonials – AyurSutra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <div class="brand">
+          <div class="logo"></div>
+          <div>AyurSutra</div>
+        </div>
+        <nav id="nav-links" class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="features.html">Features</a>
+          <a href="patients.html">Patients</a>
+          <a href="practitioners.html">Practitioners</a>
+          <a href="notifications.html">Notifications</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="faq.html">FAQ</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+        <button id="menu-btn" class="btn btn-secondary" aria-label="Menu">Menu</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <h1>Trusted by patients and practitioners</h1>
+          <p class="lead">Stories from real journeys with Panchakarma.</p>
+          <div class="grid grid-3 mt-16">
+            <div class="card rounded">
+              <div class="lead">“I never miss a session now. The reminders and tips keep me on track.”</div>
+              <div class="mt-16"><strong>Ananya, Patient</strong></div>
+            </div>
+            <div class="card rounded">
+              <div class="lead">“Scheduling is a breeze and the progress charts help during consults.”</div>
+              <div class="mt-16"><strong>Dr. Rao, Practitioner</strong></div>
+            </div>
+            <div class="card rounded">
+              <div class="lead">“Our center runs smoother—less phone calls, happier clients.”</div>
+              <div class="mt-16"><strong>Shanti Wellness, Center</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="fab-book">
+        <button id="quick-book" class="btn btn-primary">Quick Book</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="cols">
+          <div>
+            <div class="brand"><div class="logo"></div><div>AyurSutra</div></div>
+            <p class="lead mt-8">Ayurveda heritage meets modern digital healthcare. Panchakarma—made seamless.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <div class="mt-8"><a href="features.html">Features</a></div>
+            <div class="mt-8"><a href="patients.html">For Patients</a></div>
+            <div class="mt-8"><a href="practitioners.html">For Practitioners</a></div>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <div class="mt-8"><a href="about.html">About</a></div>
+            <div class="mt-8"><a href="blog.html">Blog</a></div>
+            <div class="mt-8"><a href="contact.html">Contact</a></div>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <div class="mt-8"><a href="faq.html">FAQ</a></div>
+            <div class="mt-8"><a href="testimonials.html">Testimonials</a></div>
+            <div class="mt-8"><a href="notifications.html">Notifications</a></div>
+          </div>
+        </div>
+        <div class="mt-24">© <span id="year"></span> AyurSutra. All rights reserved.</div>
+      </div>
+      <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    </footer>
+  </body>
+</html> 

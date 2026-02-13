@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Practitioners – AyurSutra</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+/* AyurSutra Theme Styles */
+:root {
+  --green-600: #4CAF50;
+  --green-300: #81C784;
+  --beige-50: #F5E8C7;
+  --brown-700: #5D4037;
+  --orange-500: #FF9800;
+  --white: #ffffff;
+  --black: #121212;
+  --text-700: #2b2b2b;
+  --text-500: #4a4a4a;
+  --shadow: 0 10px 24px rgba(0,0,0,0.08);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --container: 1200px;
+}
+
+/* Reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Lato', 'Roboto', system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  color: var(--text-700);
+  background: var(--beige-50);
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { padding-left: 1.2rem; }
+
+/* Typography */
+h1, h2, h3, h4, h5 {
+  font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+  color: var(--brown-700);
+  margin: 0 0 12px;
+}
+.pretitle { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: var(--green-600); }
+.lead { font-size: 18px; color: var(--text-500); }
+
+/* Layout */
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+.section { padding: 72px 0; }
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } .grid-2 { grid-template-columns: 1fr; } }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 60; background: #ffffff; border-bottom: 1px solid rgba(0,0,0,0.08); box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; flex-wrap: nowrap; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--brown-700); }
+.brand .logo { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--green-300), var(--green-600)); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.7); }
+.navlinks { display: flex; gap: 20px; align-items: center; flex-wrap: nowrap; }
+.navlinks a { padding: 10px 14px; border-radius: 999px; color: var(--brown-700); font-weight: 900; font-size: 16px; letter-spacing: 0.02em; }
+.navlinks a:hover { background: rgba(93,64,55,0.08); box-shadow: none; }
+.nav-menu { display: none; }
+@media (max-width: 768px) {
+  .nav-menu { display: flex; }
+  .navlinks { display: none; }
+}
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; padding: 12px 18px; border-radius: 999px; font-weight: 700; transition: transform .04s ease, box-shadow .2s ease, background .2s ease; }
+.btn-primary { background: linear-gradient(135deg, var(--green-600), var(--green-300)); color: var(--white); box-shadow: var(--shadow); }
+
+/* Cards */
+.card { 
+  background: var(--white); 
+  border-radius: var(--radius-lg); 
+  box-shadow: var(--shadow); 
+  padding: 24px; 
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card.rounded { border-radius: 24px; }
+.card h3 { 
+  margin: 0 0 12px; 
+  font-size: 1.25rem; 
+  line-height: 1.4;
+}
+.card p { 
+  margin: 0; 
+  line-height: 1.6; 
+}
+
+/* Stats/Graphs placeholders */
+.chart { height: 220px; }
+
+/* Footer */
+.footer { padding: 40px 0; color: var(--text-500); background-color: var(--white); }
+.footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+.footer a { color: var(--text-500); }
+.footer a:hover { color: var(--green-600); }
+@media (max-width: 900px) { .footer .cols { grid-template-columns: 1fr; } }
+
+/* Floating Quick Book */
+.fab-book { position: fixed; right: 20px; bottom: 20px; z-index: 60; }
+.fab-book .btn { padding: 14px 18px; font-size: 14px; }
+
+/* Badges/toggles */
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+
+/* Utilities */
+.m-0 { margin: 0; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-24 { margin-bottom: 24px; }
+.text-center { text-align: center; }
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+
+<body class="bg-beige-50">
+
+<!-- Header -->
+<header class="header">
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo"></div>
+      AyurSutra
+    </div>
+    <nav class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="patients.html">Patients</a>
+      <a href="practitioners.html" class="active">Practitioners</a>
+      <a href="notifications.html">Notifications</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="faq.html">FAQ</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+    <a href="#" class="btn btn-primary nav-menu">Menu</a>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main>
+  <!-- Hero Section -->
+  <section class="section page-header">
+    <div class="container">
+      <h1>Manage Schedules • Track Outcomes</h1>
+      <p class="lead">Multi-patient planning, analytics, and feedback insights—securely stored and easy to use.</p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section page-content">
+    <div class="container grid grid-2">
+      <div class="card">
+        <h3>Multi-Patient Schedule</h3>
+        <p class="lead mt-8">Drag, drop, and adjust sessions with ease to keep your clinic organized.</p>
+        <img src="multi.png" alt="A digital schedule board with multiple appointments and patient schedules, representing the multi-patient planning feature." src="image_9945ec.jpg" style="border-radius:var(--radius-lg); margin-top:16px; width:100%;">
+      </div>
+      <div class="card">
+        <h3>Patient Progress Analytics</h3>
+        <p class="lead mt-8">Spot trends, evaluate therapies, and intervene earlier.</p>
+        <h4 class="mt-16">Progress Overview</h4>
+        <div class="chart mt-8"><canvas id="lineChart"></canvas></div>
+        <h4 class="mt-16">Session Distribution</h4>
+        <div class="chart mt-8"><canvas id="pieChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Feedback Insights</h3>
+        <p class="lead mt-8">Aggregate mood responses to improve therapy quality.</p>
+        <div class="mt-16">
+          <span class="badge" style="background:rgba(76,175,80,0.12); color:var(--green-600);">😊 62%</span>
+          <span class="badge" style="background:rgba(255,152,0,0.12); color:var(--orange-500);">😐 28%</span>
+          <span class="badge" style="background:rgba(0,0,0,0.06); color:var(--text-500);">😔 10%</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Secure Digital Records</h3>
+        <p class="lead mt-8">Encrypted storage and role-based access ensure privacy and compliance.</p>
+        <ul>
+          <li>Role-based access</li>
+          <li>Audit trails</li>
+          <li>Automatic backups</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <div class="fab-book">
+    <a href="contact.html#demo" class="btn btn-primary">Quick Book</a>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container cols">
+    <div><strong>AyurSutra</strong><p class="lead mt-8">Ayurveda heritage meets modern digital healthcare. Panchakarma—made seamless.</p></div>
+    <div><h4>Product</h4><a href="features.html">Features</a><br><a href="patients.html">For Patients</a><br><a href="practitioners.html">For Practitioners</a></div>
+    <div><h4>Company</h4><a href="about.html">About</a><br><a href="blog.html">Blog</a><br><a href="contact.html">Contact</a></div>
+    <div><h4>Resources</h4><a href="faq.html">FAQ</a><br><a href="testimonials.html">Testimonials</a><br><a href="notifications.html">Notifications</a></div>
+  </div>
+  <div class="container text-center mt-24" style="font-size:12px;">© <span id="year"></span> AyurSutra. All rights reserved.</div>
+</footer>
+
+<script>
+  // Set current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Chart.js example
+  window.addEventListener('DOMContentLoaded', () => {
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Patient Progress',
+          data: [65, 59, 80, 81, 56, 55],
+          borderColor: '#826b48',
+          backgroundColor: 'rgba(130,107,72,0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    new Chart(pieCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Completed', 'Pending', 'Missed'],
+        datasets: [{
+          data: [50, 30, 20],
+          backgroundColor: ['#826b48', '#9c8360', '#6c757d']
+        }]
+      },
+      options: { responsive: true }
+    });
+  });
+</script>
+
+</body>
+</html>

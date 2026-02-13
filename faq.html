@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FAQ – AyurSutra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <style>
+      .qa { background:#fff; border-radius:16px; box-shadow: var(--shadow); padding:16px; cursor:pointer; }
+      .qa + .qa { margin-top:12px; }
+      .qa .a { display:none; color: var(--text-500); margin-top:8px; }
+      .qa.open .a { display:block; }
+    </style>
+    <script>
+      document.addEventListener('DOMContentLoaded',()=>{
+        document.querySelectorAll('.qa').forEach(el=>{
+          el.addEventListener('click', ()=> el.classList.toggle('open'));
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <div class="brand">
+          <div class="logo"></div>
+          <div>AyurSutra</div>
+        </div>
+        <nav id="nav-links" class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="features.html">Features</a>
+          <a href="patients.html">Patients</a>
+          <a href="practitioners.html">Practitioners</a>
+          <a href="notifications.html">Notifications</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="faq.html">FAQ</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+        <button id="menu-btn" class="btn btn-secondary" aria-label="Menu">Menu</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <h1>Frequently Asked Questions</h1>
+          <p class="lead">Have questions? Tap to reveal the answers.</p>
+          <div class="mt-16">
+            <div class="qa">
+              <h3 class="m-0">Do you support insurance claims?</h3>
+              <div class="a">Many clinics can export summaries to aid insurance reimbursements. Please check with your provider.</div>
+            </div>
+            <div class="qa">
+              <h3 class="m-0">How do you protect my privacy?</h3>
+              <div class="a">We use secure storage and role-based access. Data is encrypted in transit and at rest.</div>
+            </div>
+            <div class="qa">
+              <h3 class="m-0">Is my data shared with third parties?</h3>
+              <div class="a">No, we don’t sell or share personal health data. See our privacy policy for details.</div>
+            </div>
+            <div class="qa">
+              <h3 class="m-0">Is Panchakarma safe for everyone?</h3>
+              <div class="a">Always consult a qualified practitioner. Suitability depends on individual constitution and current health.</div>
+            </div>
+            <div class="qa">
+              <h3 class="m-0">Can I reschedule sessions?</h3>
+              <div class="a">Yes. Use the calendar to modify or reschedule. Automatic notifications keep everyone informed.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="fab-book">
+        <button id="quick-book" class="btn btn-primary">Quick Book</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="cols">
+          <div>
+            <div class="brand"><div class="logo"></div><div>AyurSutra</div></div>
+            <p class="lead mt-8">Ayurveda heritage meets modern digital healthcare. Panchakarma—made seamless.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <div class="mt-8"><a href="features.html">Features</a></div>
+            <div class="mt-8"><a href="patients.html">For Patients</a></div>
+            <div class="mt-8"><a href="practitioners.html">For Practitioners</a></div>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <div class="mt-8"><a href="about.html">About</a></div>
+            <div class="mt-8"><a href="blog.html">Blog</a></div>
+            <div class="mt-8"><a href="contact.html">Contact</a></div>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <div class="mt-8"><a href="faq.html">FAQ</a></div>
+            <div class="mt-8"><a href="testimonials.html">Testimonials</a></div>
+            <div class="mt-8"><a href="notifications.html">Notifications</a></div>
+          </div>
+        </div>
+        <div class="mt-24">© <span id="year"></span> AyurSutra. All rights reserved.</div>
+      </div>
+      <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    </footer>
+  </body>
+</html> 

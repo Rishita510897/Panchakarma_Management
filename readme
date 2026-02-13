@@ -1,0 +1,416 @@
+# AyurSutra - Panchakarma Management System
+
+A modern web application for managing Ayurvedic Panchakarma treatments with automated scheduling, smart notifications, and real-time tracking.
+
+## Features
+
+- **Automated Scheduling**: Smart therapy planning for patients & doctors
+- **Smart Notifications**: Pre & post-procedure alerts via in-app, SMS, and email
+- **Real-Time Tracking**: Progress charts, recovery milestones, and feedback loops
+- **Integrated Feedback System**: Emoji/mood-based quick response with notes
+- **Multi-Channel Communication**: Reach patients through their preferred channels
+- **Secure & Compliant**: HIPAA-style privacy protection with encrypted data
+
+### Enhanced Backend Features
+- **User Authentication**: Secure login/registration with JWT tokens and bcrypt password hashing
+- **Role-based Access Control**: Separate dashboards for patients, practitioners, and admins
+- **Appointment Management**: Full CRUD operations for appointments with status tracking
+- **Patient Feedback System**: Collect mood ratings, notes, symptoms, and improvements
+- **File Upload System**: Secure file upload for patient documents and images (5MB limit)
+- **Analytics Dashboard**: Real-time statistics for appointment status and patient feedback
+- **Notification System**: In-app notifications with read/unread status
+- **Database Management**: SQLite database with proper foreign key relationships
+- **API Security**: JWT authentication middleware and role-based permissions
+- **Payment Integration**: Razorpay (India) and Stripe (International) payment processing
+- **SMS Notifications**: Twilio integration for appointment reminders and notifications
+- **Multi-Currency Support**: INR and USD payment processing with automatic conversion
+
+## Tech Stack
+
+- **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
+- **Backend**: Node.js, Express.js
+- **Database**: SQLite3
+- **Email**: Nodemailer
+- **Payments**: Razorpay, Stripe
+- **SMS**: Twilio
+- **Styling**: Custom CSS with CSS Variables
+
+## Installation & Setup
+
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
+
+### 1. Clone/Download the Project
+```bash
+# If using git
+git clone <repository-url>
+cd ayursutra-website
+
+# Or download and extract the ZIP file
+```
+
+### 2. Install Dependencies
+```bash
+npm install
+```
+
+### 3. Environment Setup
+Create a `.env` file in the root directory:
+```env
+# Server Configuration
+PORT=3000
+
+# Email Configuration
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASS=your-app-password
+
+# JWT Secret
+JWT_SECRET=your-super-secret-jwt-key
+
+# Payment Configuration
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+
+# SMS Configuration (Twilio)
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE_NUMBER=+1234567890
+```
+
+**Configuration Setup:**
+
+**For Gmail:**
+- Enable 2-factor authentication
+- Generate an App Password
+- Use the App Password in `EMAIL_PASS`
+
+**For Razorpay (India):**
+- Sign up at [razorpay.com](https://razorpay.com)
+- Get your Key ID and Key Secret from dashboard
+- Add them to your `.env` file
+
+**For Stripe (International):**
+- Sign up at [stripe.com](https://stripe.com)
+- Get your secret key from dashboard
+- Add it to your `.env` file
+
+**For Twilio (SMS):**
+- Sign up at [twilio.com](https://twilio.com)
+- Get your Account SID, Auth Token, and Phone Number
+- Add them to your `.env` file
+
+### 4. Start the Server
+```bash
+# Development mode (with auto-restart)
+npm run dev
+
+# Production mode
+npm start
+```
+
+### 5. Access the Application
+Open your browser and visit: `http://localhost:3000`
+
+## API Endpoints
+
+### Authentication (Public)
+- `POST /api/auth/register` - Register new user (patient/practitioner/admin)
+- `POST /api/auth/login` - Login user and get JWT token
+
+### Booking & Demo (Public)
+- `POST /api/book-session` - Book a therapy session
+- `POST /api/request-demo` - Request a clinic demo
+
+### Admin Endpoints
+- `GET /api/bookings` - Get all bookings
+- `PUT /api/bookings/:id/status` - Update booking status
+- `GET /api/demos` - Get all demo requests
+
+### Appointments (Authenticated)
+- `POST /api/appointments` - Create new appointment
+- `GET /api/appointments` - Get user's appointments (role-based)
+
+### Patient Feedback (Authenticated)
+- `POST /api/feedback` - Submit patient feedback
+- `GET /api/feedback` - Get feedback (role-based access)
+
+### File Management (Authenticated)
+- `POST /api/upload` - Upload patient files (practitioners only)
+- `GET /api/files/:patient_id` - Get patient files
+
+### Analytics (Authenticated)
+- `GET /api/analytics` - Get dashboard analytics (practitioners/admin only)
+
+### Notifications (Authenticated)
+- `GET /api/notifications` - Get user notifications
+- `PUT /api/notifications/:id/read` - Mark notification as read
+
+### Payments (Authenticated)
+- `GET /api/pricing` - Get session pricing information
+- `POST /api/payments/create-order` - Create Razorpay payment order
+- `POST /api/payments/verify` - Verify Razorpay payment
+- `POST /api/payments/create-stripe-intent` - Create Stripe payment intent
+- `GET /api/payments/history` - Get payment history (role-based)
+
+### SMS (Authenticated)
+- `POST /api/sms/send` - Send SMS notification (practitioners/admin only)
+- `POST /api/sms/appointment-reminder` - Send appointment reminder SMS
+
+### Utility
+- `GET /api/health` - Health check
+
+## Database Schema
+
+### Core Tables
+```sql
+-- Users table for authentication
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL CHECK(role IN ('patient', 'practitioner', 'admin')),
+  phone TEXT,
+  clinic_name TEXT,
+  profile_image TEXT,
+  is_active BOOLEAN DEFAULT 1,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Appointments table
+CREATE TABLE appointments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  patient_id INTEGER NOT NULL,
+  practitioner_id INTEGER,
+  appointment_date DATETIME NOT NULL,
+  session_type TEXT NOT NULL,
+  status TEXT DEFAULT 'scheduled' CHECK(status IN ('scheduled', 'confirmed', 'completed', 'cancelled', 'rescheduled')),
+  notes TEXT,
+  feedback_id INTEGER,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (patient_id) REFERENCES users(id),
+  FOREIGN KEY (practitioner_id) REFERENCES users(id)
+);
+
+-- Patient feedback table
+CREATE TABLE feedback (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  patient_id INTEGER NOT NULL,
+  appointment_id INTEGER,
+  mood TEXT CHECK(mood IN ('happy', 'neutral', 'sad')),
+  rating INTEGER CHECK(rating >= 1 AND rating <= 5),
+  notes TEXT,
+  symptoms TEXT,
+  improvements TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (patient_id) REFERENCES users(id),
+  FOREIGN KEY (appointment_id) REFERENCES appointments(id)
+);
+```
+
+### Legacy Tables (for backward compatibility)
+```sql
+-- Original bookings table
+CREATE TABLE bookings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  preferred_date TEXT NOT NULL,
+  session_type TEXT,
+  message TEXT,
+  status TEXT DEFAULT 'pending',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Original demos table
+CREATE TABLE demos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  clinic_name TEXT NOT NULL,
+  contact_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  message TEXT,
+  status TEXT DEFAULT 'pending',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### Additional Tables
+```sql
+-- Notifications table
+CREATE TABLE notifications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  type TEXT NOT NULL CHECK(type IN ('email', 'sms', 'push', 'app')),
+  title TEXT NOT NULL,
+  message TEXT NOT NULL,
+  is_read BOOLEAN DEFAULT 0,
+  sent_at DATETIME,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- Patient files table
+CREATE TABLE patient_files (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  patient_id INTEGER NOT NULL,
+  file_name TEXT NOT NULL,
+  file_path TEXT NOT NULL,
+  file_type TEXT NOT NULL,
+  file_size INTEGER,
+  description TEXT,
+  uploaded_by INTEGER,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (patient_id) REFERENCES users(id),
+  FOREIGN KEY (uploaded_by) REFERENCES users(id)
+);
+
+-- Payments table (for future integration)
+CREATE TABLE payments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  appointment_id INTEGER NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  currency TEXT DEFAULT 'INR',
+  payment_method TEXT,
+  transaction_id TEXT,
+  status TEXT DEFAULT 'pending' CHECK(status IN ('pending', 'completed', 'failed', 'refunded')),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (appointment_id) REFERENCES appointments(id)
+);
+```
+
+## File Structure
+
+```
+ayursutra-website/
+├── assets/
+│   ├── css/
+│   │   └── style.css          # Main stylesheet
+│   └── js/
+│       └── app.js             # Frontend JavaScript
+├── blog/
+│   ├── gentle-detox-daily-routines.html
+│   ├── yoga-breathwork-recovery.html
+│   └── herbal-support-what-to-know.html
+├── index.html                 # Homepage
+├── features.html              # Features page
+├── patients.html              # Patient dashboard
+├── practitioners.html         # Practitioner dashboard
+├── notifications.html         # Notifications page
+├── about.html                 # About page
+├── contact.html               # Contact & booking page
+├── testimonials.html          # Testimonials page
+├── faq.html                   # FAQ page
+├── blog.html                  # Blog listing page
+├── server.js                  # Backend server
+├── package.json               # Dependencies
+├── README.md                  # This file
+└── bookings.db               # SQLite database (auto-created)
+```
+
+## Usage
+
+### User Authentication
+1. **Register**: Create account with email, password, name, and role (patient/practitioner/admin)
+2. **Login**: Get JWT token for authenticated API access
+3. **Access Control**: Role-based permissions for different features
+
+### For Patients
+1. **Register & Login**: Create patient account
+2. **Book Sessions**: Use booking form or API endpoints
+3. **Make Payments**: Pay for sessions via Razorpay/Stripe
+4. **Submit Feedback**: Rate sessions and provide feedback
+5. **Receive Notifications**: Get SMS/email reminders and updates
+6. **View History**: Check appointment and payment history
+
+### For Practitioners/Clinics
+1. **Register & Login**: Create practitioner account
+2. **Manage Appointments**: View and manage patient appointments
+3. **Collect Feedback**: Monitor patient feedback and ratings
+4. **Send SMS**: Communicate with patients via SMS
+5. **Upload Files**: Add patient documents and reports
+6. **View Analytics**: Track performance and patient satisfaction
+
+### Payment Processing
+1. **Razorpay (India)**: 
+   - Create order: `POST /api/payments/create-order`
+   - Verify payment: `POST /api/payments/verify`
+2. **Stripe (International)**:
+   - Create intent: `POST /api/payments/create-stripe-intent`
+   - Process payment on frontend
+3. **Multi-Currency**: Automatic INR to USD conversion
+
+### SMS Notifications
+1. **Send SMS**: `POST /api/sms/send` (practitioners/admin only)
+2. **Appointment Reminders**: `POST /api/sms/appointment-reminder`
+3. **Automatic Notifications**: System sends SMS for confirmations
+
+### Admin Functions
+- View all bookings: `GET /api/bookings`
+- View all demo requests: `GET /api/demos`
+- View payment history: `GET /api/payments/history`
+- Send SMS notifications: `POST /api/sms/send`
+- View analytics: `GET /api/analytics`
+- Update booking status: `PUT /api/bookings/:id/status`
+
+## Customization
+
+### Colors & Styling
+Edit `assets/css/style.css` and modify the CSS variables:
+```css
+:root {
+  --green-600: #4CAF50;
+  --green-300: #81C784;
+  --beige-50: #F5E8C7;
+  --brown-700: #5D4037;
+  --orange-500: #FF9800;
+}
+```
+
+### Email Templates
+Modify the email templates in `server.js` under the booking and demo endpoints.
+
+### Database
+The SQLite database is automatically created. To reset:
+```bash
+rm bookings.db
+# Restart the server to recreate
+```
+
+## Deployment
+
+### Local Deployment
+1. Follow the installation steps above
+2. Set production environment variables
+3. Run `npm start`
+
+### Cloud Deployment
+1. Upload files to your hosting provider
+2. Install Node.js dependencies
+3. Set environment variables
+4. Start the server
+
+### Recommended Hosting
+- Heroku
+- DigitalOcean
+- AWS EC2
+- Vercel (with serverless functions)
+
+## Support
+
+For support or questions:
+- Email: hello@ayursutra.example
+- WhatsApp: +1234567890
+- SMS: +1234567890
+
+## License
+
+MIT License - see LICENSE file for details.
+
+---
+
+**AyurSutra** - Where Tradition Meets Technology 🌿

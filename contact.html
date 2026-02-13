@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – AyurSutra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <style>
+    /* Modal (Popup) styles */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 100; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+  padding-top: 60px;
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto; /* 5% from the top and centered */
+  padding: 24px;
+  border: 1px solid #888;
+  width: 80%; /* Could be more or less, depending on screen size */
+  max-width: 500px;
+  border-radius: 8px;
+  position: relative;
+  text-align: center;
+}
+
+.close-btn {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>AyurSutra</div>
+      </div>
+      <nav id="nav-links" class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="patients.html">Patients</a>
+        <a href="practitioners.html">Practitioners</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="faq.html">FAQ</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+      <button id="menu-btn" class="btn btn-secondary" aria-label="Menu">Menu</button>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="hero">
+    <div class="overlay">
+      <div class="container text-center">
+        <div class="pretitle">Get in Touch</div>
+        <h1>Contact & Book a Demo</h1>
+        <p class="lead">We love to help. Reach out and we'll get back within 1 business day.</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container grid grid-2">
+        <!-- Contact & Booking Forms -->
+        <div>
+          <div class="card rounded">
+            <div class="icon">📅</div>
+            <h3>Book a Session</h3>
+            <form id="bookingForm">
+              <div class="mt-16">
+                <label class="label" for="name">Full Name *</label>
+                <input id="name" name="name" class="input" placeholder="Your name" required>
+              </div>
+              <div class="mt-16">
+                <label class="label" for="email">Email *</label>
+                <input id="email" name="email" class="input" type="email" placeholder="you@example.com" required>
+              </div>
+              <div class="mt-16">
+                <label class="label" for="phone">Phone Number</label>
+                <input id="phone" name="phone" class="input" type="tel" placeholder="+91 98765 43210">
+              </div>
+              <div class="mt-16">
+                <label class="label" for="date">Preferred Date *</label>
+                <input id="date" name="preferred_date" class="input" type="date" required>
+              </div>
+              <div class="mt-16">
+                <label class="label" for="session_type">Session Type</label>
+                <select id="session_type" name="session_type" class="input">
+                  <option value="">Select session type</option>
+                  <option value="Consultation">Initial Consultation</option>
+                  <option value="Abhyanga">Abhyanga (Oil Massage)</option>
+                  <option value="Shirodhara">Shirodhara</option>
+                  <option value="Panchakarma">Panchakarma Treatment</option>
+                  <option value="Follow-up">Follow-up Session</option>
+                </select>
+              </div>
+              <div class="mt-16">
+                <label class="label" for="message">Additional Message</label>
+                <textarea id="message" name="message" class="input" rows="3" placeholder="Any specific requirements or questions..."></textarea>
+              </div>
+              <div class="mt-16">
+                <button type="submit" class="btn btn-primary" id="bookBtn">Book Now</button>
+              </div>
+              <div id="bookingMessage" class="mt-16" style="display:none;">
+                <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <p>Thank you for your booking! We will get back to you within one business day.</p>
+  </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="card rounded mt-16">
+            <div class="icon">🏥</div>
+            <h3>Request a Clinic Demo</h3>
+            <form id="demoForm">
+              <div class="mt-16">
+                <label class="label" for="clinic_name">Clinic Name *</label>
+                <input id="clinic_name" name="clinic_name" class="input" placeholder="Your clinic name" required>
+              </div>
+              <div class="mt-16">
+                <label class="label" for="contact_name">Contact Person *</label>
+                <input id="contact_name" name="contact_name" class="input" placeholder="Your name" required>
+              </div>
+              <div class="mt-16">
+                <label class="label" for="demo_email">Email *</label>
+                <input id="demo_email" name="email" class="input" type="email" placeholder="you@clinic.com" required>
+              </div>
+              <div class="mt-16">
+                <label class="label" for="demo_phone">Contact Number *</label>
+                <input id="demo_phone" name="phone" class="input" type="tel" placeholder="+91 98765 43210" required>
+              </div>
+              <div class="mt-16">
+                <label class="label" for="demo_message">Message</label>
+                <textarea id="demo_message" name="message" class="input" rows="3" placeholder="Tell us about your clinic and requirements..."></textarea>
+              </div>
+              <div class="mt-16">
+                <button type="submit" class="btn btn-accent" id="demoBtn">Request Demo</button>
+              </div>
+              <div id="demoMessage" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <p>Your demo request has been sent! We will contact you shortly to schedule it.</p>
+  </div>
+</div>
+              <div id="demoMessage" class="mt-16" style="display:none;"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Chatbot & Map -->
+        <div>
+          <div class="card rounded">
+            <div class="icon">💬</div>
+            <h3>Chatbot</h3>
+            <p class="lead mt-8">Instant Q&A. Ask about features, pricing, or support.</p>
+            <div class="card-placeholder">
+              Chatbot placeholder
+            </div>
+            <div class="row mt-16">
+              <a class="btn btn-secondary" href="https://wa.me/1234567890" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-secondary" href="sms:+1234567890">SMS</a>
+              <a class="btn btn-secondary" href="mailto:hello@ayursutra.example">Email</a>
+            </div>
+          </div>
+
+          <div class="card rounded mt-16">
+            <div class="icon">📍</div>
+            <h3>Find Centers Using AyurSutra</h3>
+            <iframe title="map" src="https://www.openstreetmap.org/export/embed.html?bbox=77.55%2C12.9%2C77.7%2C13.05&layer=mapnik" style="width:100%; height:260px; border:0; border-radius:12px; box-shadow: var(--shadow);"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="fab-book">
+      <button id="quick-book" class="btn btn-primary">Quick Book</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <div class="brand"><div class="logo"></div><div>AyurSutra</div></div>
+          <p class="lead mt-8">Ayurveda heritage meets modern digital healthcare. Panchakarma—made seamless.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <div class="mt-8"><a href="features.html">Features</a></div>
+          <div class="mt-8"><a href="patients.html">For Patients</a></div>
+          <div class="mt-8"><a href="practitioners.html">For Practitioners</a></div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="mt-8"><a href="about.html">About</a></div>
+          <div class="mt-8"><a href="blog.html">Blog</a></div>
+          <div class="mt-8"><a href="contact.html">Contact</a></div>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <div class="mt-8"><a href="faq.html">FAQ</a></div>
+          <div class="mt-8"><a href="testimonials.html">Testimonials</a></div>
+          <div class="mt-8"><a href="notifications.html">Notifications</a></div>
+        </div>
+      </div>
+      <div class="mt-24">© <span id="year"></span> AyurSutra. All rights reserved.</div>
+    </div>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </footer>
+</body>
+</html>
